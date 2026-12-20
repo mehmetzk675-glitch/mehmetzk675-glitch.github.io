@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="260" viewBox="0 0 300 260" fill="none">
+    <g stroke="#704f38" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" opacity=".1">
+        <g transform="translate(18 22)">
+            <rect x="2" y="2" width="38" height="27" rx="3"/>
+            <path d="M-2 34h46l-5-5H3l-5 5Zm18-3h10"/>
+            <path d="m15 11-5 4 5 4m12-8 5 4-5 4m-3-10-4 13"/>
+        </g>
+        <g transform="translate(171 23)">
+            <path d="M3 15h28l-2 24c-.2 3-2.7 5-6 5H11c-3.3 0-5.8-2-6-5L3 15Z"/>
+            <path d="M31 19h5a7 7 0 0 1 0 14h-6M7 15c0-7 9-7 9-14m5 14c0-7 9-7 9-14"/>
+        </g>
+        <g transform="translate(100 33)">
+            <path d="M10 0v20M0 10h20M3 3l14 14m0-14L3 17"/>
+        </g>
+        <g transform="translate(30 145)">
+            <path d="M21 7c-6-5-13-6-20-4v31c7-2 14-1 20 4 6-5 13-6 20-4V3c-7-2-14-1-20 4Z"/>
+            <path d="M21 7v31M7 12c4 0 8 1 10 3m18-3c-4 0-8 1-10 3M7 20c4 0 8 1 10 3m18-3c-4 0-8 1-10 3"/>
+        </g>
+        <g transform="translate(170 145)">
+            <path d="m13 5-9 9 9 9m14-18 9 9-9 9M24 1l-8 26"/>
+        </g>
+        <g transform="translate(255 174)">
+            <path d="M10 0v20M0 10h20M3 3l14 14m0-14L3 17"/>
+        </g>
+    </g>
+</svg>

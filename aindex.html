@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e7">
+    <meta name="description" content="Mehmet Zeki Işıldak'ı tanıyın ve hazırladığı kelime oyununu oynayın.">
+    <title>Mehmet Zeki Işıldak — Kelime Arası</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js?v=4" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navigation page-width" aria-label="Ana menü">
+            <a class="wordmark" href="#anasayfa" aria-label="Kelime Arası ana sayfa">
+                <span class="wordmark-icon" aria-hidden="true">k.</span>
+                <span>kelime arası</span>
+            </a>
+            <div class="nav-links">
+                <a href="#hakkimda">Hakkımda</a>
+                <a href="#oyun">Kelime oyunu</a>
+            </div>
+            <a class="nav-cta" href="#oyun">Hemen oyna <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero page-width" id="anasayfa">
+            <div class="doodle-layer" aria-hidden="true">
+                <svg class="doodle-icon doodle-code" viewBox="0 0 48 48">
+                    <path d="m17 15-9 9 9 9m14-18 9 9-9 9M27 11l-6 26"></path>
+                </svg>
+            </div>
+            <div class="hero-copy" data-reveal>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Küçük bir proje, keyifli bir mola</p>
+                <h1>Biraz düşün,<br>bir kelime <em>bul.</em></h1>
+                <p class="hero-description">
+                    Merhaba, ben Mehmet Zeki. Kendimi tanıttığım ve kelimelerle küçük bir oyun hazırladığım bu proje
+                    sayfasına hoş geldin.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-dark" href="#oyun">Oyuna başla <span aria-hidden="true">→</span></a>
+                    <a class="text-link" href="#hakkimda">Beni tanı <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-note">
+                    <span class="note-stars" aria-hidden="true">✳</span>
+                    <span>HTML, CSS ve JavaScript ile sevgiyle hazırlandı.</span>
+                </div>
+            </div>
+            <div class="hero-art" data-reveal aria-label="Kahve ve kelimelerden ilham alan illüstrasyon">
+                <div class="art-sun"></div>
+                <div class="art-ring art-ring-one"></div>
+                <div class="art-ring art-ring-two"></div>
+                <div class="floating-word word-one">MERAK</div>
+                <div class="floating-word word-two">FİKİR</div>
+                <div class="floating-word word-three">OYUN</div>
+                <div class="coffee-cup">
+                    <div class="coffee-steam steam-one"></div>
+                    <div class="coffee-steam steam-two"></div>
+                    <div class="cup-top"><span></span></div>
+                    <div class="cup-body"><span>bir yudum<br><b>fikir</b></span></div>
+                    <div class="cup-handle"></div>
+                    <div class="cup-shadow"></div>
+                </div>
+                <div class="art-caption"><span>01</span> kelimelere kısa bir ara</div>
+            </div>
+        </section>
+
+        <section class="game-section" id="oyun">
+            <div class="doodle-layer" aria-hidden="true">
+                <svg class="doodle-icon doodle-laptop" viewBox="0 0 48 48">
+                    <rect x="8" y="7" width="32" height="25" rx="3"></rect>
+                    <path d="M5 38h38l-4-6H9l-4 6Zm15-5h8"></path>
+                    <path d="m19 16-4 3 4 3m10-6 4 3-4 3m-3-8-3 10"></path>
+                </svg>
+            </div>
+            <div class="page-width game-layout">
+                <div class="section-intro" data-reveal>
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> Günün mini oyunu</p>
+                    <h2>Karışık harfler,<br><em>doğru kelime.</em></h2>
+                    <p>Harfleri çöz, ipucunu yakala ve aklındaki kelimeyi yaz. Bakalım kaç tanesini bulabileceksin?</p>
+                    <div class="how-to-play">
+                        <span class="how-icon" aria-hidden="true">✳</span>
+                        <p><strong>Nasıl oynanır?</strong><br>Karışık harflere ve ipucuna bak, kelimeyi kutuya yazıp kontrol et.</p>
+                    </div>
+                </div>
+
+                <div class="game-card" data-reveal aria-labelledby="game-title">
+                    <div class="game-topline">
+                        <span class="game-label" id="game-title"><span class="live-dot"></span> KELİME OYUNU</span>
+                        <span class="round-count" id="round-count">01 <span>/ 05</span></span>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-label="Oyun ilerlemesi" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                        <span class="progress-fill" id="progress-fill"></span>
+                    </div>
+
+                    <div class="game-content" id="game-content">
+                        <p class="clue-label">İPUCU</p>
+                        <p class="clue-text" id="clue-text"></p>
+                        <div class="letter-list" id="letter-list" aria-label="Karışık harfler"></div>
+                        <label class="answer-label" for="answer-input">Cevabın nedir?</label>
+                        <form class="answer-form" id="answer-form">
+                            <input id="answer-input" name="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Kelimeyi buraya yaz..." aria-describedby="game-feedback">
+                            <button class="button button-dark check-button" id="check-button" type="submit">Kontrol et <span aria-hidden="true">→</span></button>
+                        </form>
+                        <div class="game-bottom">
+                            <p class="feedback" id="game-feedback" aria-live="polite">Doğru cevap sana <strong>10 puan</strong> kazandırır.</p>
+                            <button class="hint-button" id="hint-button" type="button"><span aria-hidden="true">✳</span> Harf ipucu <span class="hint-cost">−2 puan</span></button>
+                        </div>
+                        <div class="game-actions" id="game-actions" hidden>
+                            <button class="button button-dark" id="next-button" type="button">Sonraki kelime <span aria-hidden="true">→</span></button>
+                        </div>
+                    </div>
+
+                    <div class="game-result" id="game-result" hidden>
+                        <span class="result-stamp" aria-hidden="true">✳</span>
+                        <p class="clue-label">OYUN TAMAMLANDI</p>
+                        <h3 id="result-title">Harika iş!</h3>
+                        <p class="result-copy" id="result-copy"></p>
+                        <button class="button button-dark" id="restart-button" type="button">Yeniden oyna <span aria-hidden="true">↻</span></button>
+                    </div>
+
+                    <div class="game-footer">
+                        <span>PUANIN</span>
+                        <strong id="score-value">00 <small>puan</small></strong>
+                        <span class="footer-divider"></span>
+                        <span>HAZIR MISIN?</span>
+                        <span class="footer-mark" aria-hidden="true">✳</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section page-width" aria-labelledby="project-title">
+            <div class="doodle-layer" aria-hidden="true">
+                <svg class="doodle-icon doodle-circuit" viewBox="0 0 48 48">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="36" cy="18" r="4"></circle>
+                    <circle cx="18" cy="37" r="4"></circle>
+                    <path d="m16 13 16 4M14 16l3 17m16-11-12 12"></path>
+                </svg>
+            </div>
+            <div class="project-heading" data-reveal>
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> Bu sayfanın küçük detayları</p>
+                    <h2 id="project-title">Öğrenirken <em>ürettim.</em></h2>
+                </div>
+                <p>Bu proje, öğrendiklerimi bir araya getirip ortaya hem bana ait hem de ziyaret etmesi keyifli bir sayfa çıkarmak için hazırlandı.</p>
+            </div>
+            <div class="project-cards">
+                <article class="project-card" data-reveal>
+                    <span class="project-card-number">01 / TANITIM</span>
+                    <span class="project-card-icon" aria-hidden="true">↗</span>
+                    <h3>Kısaca ben</h3>
+                    <p>Bilgisayar mühendisliği yolculuğumu ve ilgi duyduğum alanları burada paylaşıyorum.</p>
+                </article>
+                <article class="project-card" data-reveal>
+                    <span class="project-card-number">02 / OYUN</span>
+                    <span class="project-card-icon" aria-hidden="true">✳</span>
+                    <h3>Kelime molası</h3>
+                    <p>İpuçlarını takip et, karışık harfleri çöz ve her doğru cevapta puanını artır.</p>
+                </article>
+                <article class="project-card" data-reveal>
+                    <span class="project-card-number">03 / TEKNOLOJİ</span>
+                    <span class="project-card-icon" aria-hidden="true">&lt;/&gt;</span>
+                    <h3>Web temelleri</h3>
+                    <p>HTML, CSS ve JavaScript ile tasarım, etkileşim ve oyun mantığını bir araya getirdim.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-section page-width" id="hakkimda">
+            <div class="doodle-layer" aria-hidden="true">
+                <svg class="doodle-icon doodle-book" viewBox="0 0 48 48">
+                    <path d="M24 13c-5-4-11-5-17-3v26c6-2 12-1 17 3 5-4 11-5 17-3V10c-6-2-12-1-17 3Z"></path>
+                    <path d="M24 13v26M12 17c3 0 6 1 8 2m16-2c-3 0-6 1-8 2M12 24c3 0 6 1 8 2m16-2c-3 0-6 1-8 2"></path>
+                </svg>
+            </div>
+            <div class="about-photo-wrap" data-reveal>
+                <div class="about-photo-frame">
+                    <img src="../mehmetzekiportfolio1/ben.jpg" alt="Mehmet Zeki Işıldak">
+                </div>
+                <span class="photo-caption">öğrenmeye, üretmeye devam.</span>
+                <span class="photo-doodle" aria-hidden="true">✳</span>
+            </div>
+            <div class="about-copy" data-reveal>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Ekranın arkasındaki kişi</p>
+                <h2>Merhaba,<br>ben <em>Mehmet Zeki.</em></h2>
+                <p class="about-lead">Bilecik Şeyh Edebali Üniversitesi'nde Bilgisayar Mühendisliği öğrencisiyim.</p>
+                <p class="about-description">
+                    Teknolojiye ve problem çözmeye duyduğum merak beni yazılım dünyasına yönlendirdi. Yeni şeyler öğrenmeyi,
+                    fikirleri çalışan projelere dönüştürmeyi ve kullanıcılar için sade, keyifli deneyimler tasarlamayı seviyorum.
+                </p>
+                <div class="interest-list" aria-label="İlgi alanlarım">
+                    <span>Yazılım geliştirme</span>
+                    <span>Web tasarımı</span>
+                    <span>Yeni fikirler</span>
+                </div>
+                <div class="project-note">
+                    <span class="project-icon" aria-hidden="true">↗</span>
+                    <p><strong>Bu bir proje çalışması.</strong><br>Kişisel tanıtımımı küçük bir kelime oyunuyla bir araya getirmek için HTML, CSS ve JavaScript kullanılarak hazırlandı.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width footer-content">
+            <a class="wordmark footer-wordmark" href="#anasayfa"><span class="wordmark-icon" aria-hidden="true">k.</span><span>kelime arası</span></a>
+            <p>Merakla öğrenildi, keyifle yapıldı. <span aria-hidden="true">✳</span></p>
+            <span class="copyright">© 2026 Mehmet Zeki Işıldak</span>
+        </div>
+    </footer>
+</body>
+</html>
